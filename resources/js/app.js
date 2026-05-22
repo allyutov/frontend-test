@@ -1,10 +1,21 @@
-import Vue from 'vue'
-
+import Vue from 'vue';
+import axios from 'axios';
+import VueAxios from 'vue-axios';
+import store from './store';
 //Main pages
-import App from './views/app.vue'
+import App from './views/app.vue';
+import VueCompositionAPI from '@vue/composition-api';
 
+import '../css/app.css';
 
-const app = new Vue({
+require('./bootstrap');
+
+Vue.use(VueCompositionAPI);
+Vue.use(VueAxios, axios);
+
+new Vue({
     el: '#app',
-    components: { App }
+    store,
+    components: { App },
+    render: h => h(App)
 });
